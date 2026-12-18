@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Merry Christmas - Tariro Supermarket</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:radial-gradient(circle at top,#ff1e56 0%,#7b0000 30%,#07001f 75%);color:white;text-align:center;min-height:100vh;overflow-x:hidden}
+.container{max-width:650px;margin:0 auto;padding:25px 18px 50px;position:relative;z-index:2}
+.badge{display:inline-block;background:gold;color:#7b0000;padding:9px 24px;border-radius:50px;font-weight:900;letter-spacing:1px;font-size:13px;box-shadow:0 0 25px gold}
+.logo{font-size:16px;letter-spacing:6px;margin-top:18px;color:#ffe9a8;font-weight:800}
+h1{font-size:58px;line-height:.95;margin:16px 0 8px;background:linear-gradient(90deg,#fff,#ffd700,#ff4d6d,#fff,#ffd700);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+h1 span{display:block;font-size:24px;margin-top:10px;-webkit-text-fill-color:white}
+.tree{font-size:90px;animation:float 2.5s ease-in-out infinite;cursor:pointer}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.tap-hint{font-size:13px;color:#ffe9a8;margin:5px 0 15px}
+.card{background:white;color:#333;border-radius:26px;padding:26px 22px;margin:18px 0;box-shadow:0 15px 35px rgba(0,0,0,.4);text-align:center}
+.card h2{color:#b3001b;font-size:26px;margin-bottom:10px}
+.card p{font-size:16px;line-height:1.7;color:#444}
+.card .big{font-size:19px;color:#b3001b;font-weight:800}
+.btn{background:linear-gradient(90deg,#ffd700,#ff9a00);color:#5a0000;border:none;padding:15px 28px;border-radius:50px;font-weight:900;font-size:17px;cursor:pointer;margin:10px 5px;box-shadow:0 8px 20px rgba(255,180,0,.4)}
+.btn-green{background:#25D366;color:white}
+.gifts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.gift{font-size:55px;cursor:pointer;background:#fff5f5;border:2px dashed #ffb3b3;border-radius:20px;width:90px;height:90px;display:flex;align-items:center;justify-content:center;transition:.3s}
+.gift:hover{transform:scale(1.1) rotate(5deg)}
+.gift.opened{background:#fffbe6;border-color:gold}
+.gift-msg{font-size:15px;color:#b3001b;font-weight:700;min-height:45px;margin-top:12px}
+.wheel-box{background:rgba(255,255,255,.12);border:2px solid gold;border-radius:22px;padding:20px;margin:18px 0}
+.wheel{font-size:75px;transition:transform 2s cubic-bezier(.1,.8,.2,1)}
+.wheel.spin{transform:rotate(1440deg)}
+.love-wall{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.love-wall span{background:#ffe9a8;color:#7b0000;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:700}
+input{width:100%;padding:14px;border-radius:14px;border:2px solid #ffd700;margin:10px 0;font-size:16px;text-align:center;outline:none}
+.contact a{display:inline-block;background:#25D366;color:white;text-decoration:none;padding:15px 30px;border-radius:50px;font-weight:900;margin:6px;font-size:17px}
+.contact a.call{background:white;color:#b3001b}
+.footer{font-size:13px;opacity:.8;margin-top:22px;line-height:1.6}
+.snow{position:fixed;top:-20px;z-index:1;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.heart-pop{position:fixed;font-size:35px;z-index:99;pointer-events:none;animation:pop 1s ease forwards}
+@keyframes pop{0%{transform:scale(0);opacity:1}100%{transform:translateY(-100px) scale(1.5);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="badge">✨ FROM OUR FAMILY TO YOURS ✨</div>
+  <div class="logo">TARIRO SUPERMARKET</div>
+
+  <!-- TAP THE TREE -->
+  <div class="tree" onclick="tapTree(event)" title="Tap me!">🎄</div>
+  <p class="tap-hint">👆 Tap the Christmas Tree for a surprise!</p >
+
+  <h1>MERRY<br>CHRISTMAS<span>& Happy New Year 2026!</span></h1>
+  <p style="color:#ffe9a8;font-size:18px;">To Our Valued Customers ❤️</p >
+  <p style="margin-top:8px;font-size:14px;opacity:.9;">You are not just customers — you are family.</p >
+
+  <!-- PERSONAL GREETING -->
+  <div class="card">
+    <h2>👋 Hello, Our Friend!</h2>
+    <p>What is your name? Let us greet you properly:</p >
+    <input id="nameInput" type="text" placeholder="Type your name here... e.g. Tendai" oninput="greet()">
+    <p id="greetText" class="big">Merry Christmas! 🎄</p >
+    <p style="font-size:13px;color:#888;">Type your name above and see the magic ✨</p >
+  </div>
+
+  <!-- OPEN GIFTS -->
+  <div class="card">
+    <h2>🎁 Tap A Gift To Open It!</h2>
+    <p>We have 3 special gifts for you. Pick one!</p >
+    <div class="gifts">
+      <div class="gift" onclick="openGift(this, '❤️ A BIG HUG from Tariro Family! You are loved!')">🎁</div>
+      <div class="gift" onclick="openGift(this, '🛒 10% OFF your next shop! Show this screen in store!')">🎁</div>
+      <div class="gift" onclick="openGift(this, '🙏 A Prayer for you: Good health, peace & plenty in 2026!')">🎁</div>
+    </div>
+    <p id="giftMsg" class="gift-msg">👆 Tap a gift box...</p >
+    <button class="btn" onclick="resetGifts()">🔄 Play Again</button>
+  </div>
+
+  <!-- SPIN WHEEL -->
+  <div class="wheel-box">
+    <h2>🎡 Spin For Your Christmas Blessing</h2>
+    <div class="wheel" id="wheel">🎡</div>
+    <p id="blessing" style="font-size:18px;font-weight:800;color:#ffe9a8;margin:12px 0;min-height:30px;">Tap SPIN to get your blessing!</p >
+    <button class="btn" onclick="spinWheel()">🎡 SPIN NOW</button>
+  </div>
+
+  <!-- HEARTFELT MESSAGE -->
+  <div class="card">
+    <h2>💌 A Message From Our Heart 💌</h2>
+    <p>Dear Valued Customer,</p >
+    <p>Thank you for shopping with us, for smiling with us, for trusting us, and for growing with us this whole year.</p >
+    <p>When you walk into Tariro, you bring joy to our shop. When you leave, you carry a piece of our heart with you.</p >
+    <p class="big">This Christmas, we wish you love that never ends, laughter that fills your home, and food on your table to share with those you love.</p >
+    <p>May 2026 bring you good health, success, peace, and many blessings for you and your family.</p >
+    <div style="font-size:42px;margin:12px 0;">❤️🎄❤️</div>
+    <p><b>With all our love,<br>Tariro Supermarket Family</b></p >
+    <button class="btn btn-green" onclick="sendLove()">❤️ Send Love Back To Us</button>
+    <p id="loveCount" style="font-size:14px;color:#b3001b;font-weight:700;margin-top:8px;">❤️ 1,248 customers have sent love back!</p >
+  </div>
+
+  <!-- LOVE WALL -->
+  <div class="card">
+    <h2>💬 What Our Customers Say</h2>
+    <div class="love-wall">
+      <span>❤️ Best shop in town!</span>
+      <span>🙏 Thank you Tariro</span>
+      <span>🎄 Merry Christmas!</span>
+      <span>🛒 Always fresh & fair</span>
+      <span>😊 You treat us like family</span>
+      <span>✨ See you in 2026!</span>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="wheel-box">
+    <h2>⏰ Countdown To New Year</h2>
+    <p id="countdown" style="font-size:26px;font-weight:900;color:gold;">Loading...</p >
+    <p style="font-size:13px;opacity:.8;">Get ready for 2026 with Tariro!</p >
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact">
+    <a href=" ">💬 WhatsApp Us</a >
+    <br>
+    <a class="call" href="tel:+263772630639">📞 Call Us: +263772630639</a >
+  </div>
+
+  <p class="footer">Made with ❤️ by Tariro Supermarket<br>Merry Christmas & Happy New Year 2026 🎄<br>Thank you for being part of our family.</p >
+</div>
+
+<script>
+// Snow
+for(let i=0;i<45;i++){
+  let s=document.createElement("div");
+  s.className="snow"; s.innerHTML=["❄️","✨","⭐"][Math.floor(Math.random()*3)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=(Math.random()*18+10)+"px";
+  s.style.animationDuration=(Math.random()*6+4)+"s";
+  document.body.appendChild(s);
+}
+function greet(){
+  let name=document.getElementById("nameInput").value.trim();
+  document.getElementById("greetText").innerHTML = name ? "Merry Christmas, "+name+"! 🎄❤️<br>We love you!" : "Merry Christmas! 🎄";
+}
+function openGift(el, msg){
+  if(el.classList.contains("opened")) return;
+  el.classList.add("opened");
+  el.innerHTML="💝";
+  document.getElementById("giftMsg").innerHTML = msg;
+  tapTree({clientX: window.innerWidth/2, clientY: 300});
+}
+function resetGifts(){
+  document.querySelectorAll(".gift").forEach(g=>{g.classList.remove("opened"); g.innerHTML="🎁";});
+  document.getElementById("giftMsg").innerHTML="👆 Tap a gift box...";
+}
+let blessings=["🎉 2026 will be YOUR year of blessings!","❤️ Love will fill your home this Christmas!","💰 Prosperity is coming to you!","🙏 Good health for you & your family!","🏠 Peace & joy in your home!","⭐ Your dreams will come true in 2026!"];
+function spinWheel(){
+  let w=document.getElementById("wheel");
+  w.classList.remove("spin"); void w.offsetWidth; w.classList.add("spin");
+  document.getElementById("blessing").innerHTML="Spinning... ✨";
+  setTimeout(()=>{
+    document.getElementById("blessing").innerHTML = blessings[Math.floor(Math.random()*blessings.length)];
+  },2000);
+}
+let love=1248;
+function sendLove(){
+  love++;
+  document.getElementById("loveCount").innerHTML="❤️ "+love.toLocaleString()+" customers have sent love back! Thank you!";
+  tapTree({clientX: window.innerWidth/2, clientY: 400});
+}
+function tapTree(e){
+  for(let i=0;i<8;i++){
+    let h=document.createElement("div");
+    h.className="heart-pop"; h.innerHTML=["❤️","🎄","✨","⭐","🎁"][Math.floor(Math.random()*5)];
+    h.style.left=(e.clientX + (Math.random()*80-40))+"px";
+    h.style.top=(e.clientY + (Math.random()*40-20))+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1000);
+  }
+}
+// Countdown to New Year 2027
+function updateCountdown(){
+  let target=new Date("2027-01-01T00:00:00").getTime();
+  let now=new Date().getTime();
+  let diff=target-now;
+  if(diff<0){document.getElementById("countdown").innerHTML="🎉 HAPPY NEW YEAR 2026!";return;}
+  let d=Math.floor(diff/(1000*60*60*24));
+  let h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  let m=Math.floor((diff%(1000*60*60))/(1000*60));
+  let s=Math.floor((diff%(1000*60))/1000);
+  document.getElementById("countdown").innerHTML=d+" Days : "+h+" Hrs : "+m+" Min : "+s+" Sec";
+}
+setInterval(updateCountdown,1000); updateCountdown();
+</script>
+</body>
+</html>
